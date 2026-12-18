@@ -2,69 +2,114 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#3b2a20">
 <title>園遊會工作站</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<script src="config.js?v=6"></script>
 </head>
 <body>
+<svg class="hidden" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-announce" viewBox="0 0 24 24"><path d="M4 10v4h3l8 5V5L7 10zM18.5 9a4 4 0 010 6"/></symbol><symbol id="i-ideas" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 117 0v3h-7z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5"/></symbol><symbol id="i-tasks" viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12.500l1.500 1.500L8 11.500M4 19l1.500 1.500L8 18M11 6.500h9M11 13h9M11 19.500h9"/></symbol><symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-files" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="i-decisions" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4zM9 9l2 2 4-4"/></symbol><symbol id="i-groups" viewBox="0 0 24 24"><path d="M12 4a3 3 0 110 6 3 3 0 010-6zM6 20v-2a6 6 0 0112 0v2zM4 6v5M20 6v5"/></symbol><symbol id="i-members" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 9a2 2 0 110 4 2 2 0 010-4zM6 16.500h6M14.500 10H18M14.500 14H18"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></defs></svg>
 <header class="topbar">
-  <div class="brand"><span class="logo">🎪</span><span id="siteTitle">園遊會工作站</span></div>
+  <div class="brand" id="siteTitle">園遊會工作站</div>
   <div id="userBox" class="userbox hidden">
-    <span id="userName"></span><span id="adminBadge" class="badge hidden">管理員</span>
-    <button id="logoutBtn" class="ghost small">登出</button>
+    <span id="userName"></span><span id="adminBadge" class="role hidden">管理員</span>
+    <button id="logoutBtn" class="text">登出</button>
   </div>
 </header>
 
-<!-- 登入 / 註冊 -->
 <section id="authView" class="auth hidden">
-  <div class="card auth-card">
-    <h1>歡迎來到園遊會工作站</h1>
-    <p class="muted">用 Google 帳號一鍵登入，不用另外記密碼。</p>
+  <div class="auth-panel">
+    <h1>園遊會工作站</h1>
+    <p class="muted">公告、分工、進度與檔案，都在這裡。</p>
     <button type="button" class="google-btn" id="googleBtn">
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>
       使用 Google 帳號登入
     </button>
-    <p id="googleMsg" class="msg"></p>
-
+    <p id="googleMsg" class="msg" role="status"></p>
+    <a class="quiet" href="privacy.html">隱私權政策</a>
   </div>
 </section>
 
-<!-- Google 登入後，第一次要輸入邀請碼加入班級 -->
 <section id="joinView" class="auth hidden">
-  <form class="card auth-card" id="joinForm">
+  <form class="auth-panel" id="joinForm">
     <h1>加入班級</h1>
-    <p class="muted">第一次使用，請輸入班級邀請碼（向負責人索取）。</p>
-    <p class="small">登入帳號：<b id="joinEmail"></b></p>
-    <label>名字（同學看到的稱呼）<input name="name" maxlength="20" required></label>
+    <p class="muted">登入帳號：<span id="joinEmail"></span></p>
+    <label>名字<input name="name" maxlength="20" required></label>
     <label>班級邀請碼<input name="code" required autocomplete="off"></label>
     <button class="primary" id="joinBtn">加入</button>
-    <p id="joinMsg" class="msg"></p>
-    <button type="button" class="ghost small" id="joinLogout" style="width:100%">換一個帳號</button>
+    <p id="joinMsg" class="msg" role="status"></p>
+    <button type="button" class="text" id="joinLogout">換一個帳號</button>
   </form>
 </section>
 
-<div id="configWarn" class="card warn hidden">
-  還沒設定 Supabase！請打開 <b>config.js</b>，把 SUPABASE_URL 和 SUPABASE_ANON_KEY 換成你的專案資料。
+<section id="pickView" class="auth pick hidden">
+  <div class="pick-panel">
+    <h1 id="pickHello">選擇你的座號</h1>
+    <div class="seat-grid" id="seatGrid"></div>
+    <button type="button" class="teacher-pick" id="teacherPick" data-seat="teacher" aria-pressed="false">我是老師</button>
+    <button type="button" class="text" id="pickLogout">換一個帳號</button>
+  </div>
+  <div class="pick-bar"><div><span id="pickText" aria-live="polite">尚未選擇</span><p id="pickMsg" class="late" role="alert"></p></div><button type="button" class="primary" id="pickOk" disabled>確定</button></div>
+</section>
+
+<div id="configWarn" class="warn hidden" role="alert">
+  還沒設定 Supabase。請打開 config.js，填入 SUPABASE_URL 和 SUPABASE_ANON_KEY。
 </div>
 
-<!-- 主畫面 -->
 <div id="appView" class="layout hidden">
-  <nav class="sidenav" id="nav">
-    <button data-view="announce" class="active">📢 公告</button>
-    <button data-view="ideas">💡 想法投稿</button>
-    <button data-view="chat">💬 群組聊天</button>
-    <button data-view="tasks">📋 工作分配</button>
-    <button data-view="files">📁 檔案存放</button>
-    <button data-view="reports">📝 工作匯報</button>
-    <button data-view="decisions">✅ 最終定案</button>
-    <button data-view="members">👥 成員</button>
+  <nav class="sidenav" id="nav" aria-label="主選單">
+    <span class="nav-mark" id="navMark" aria-hidden="true"></span>
+    <button data-view="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>總覽</span></button>
+    <p>討論</p>
+    <button data-view="announce"><svg class="ic" aria-hidden="true"><use href="#i-announce"/></svg><span>公告</span></button>
+    <button data-view="ideas"><svg class="ic" aria-hidden="true"><use href="#i-ideas"/></svg><span>想法投稿</span></button>
+    <button data-view="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>聊天</span></button>
+    <p>執行</p>
+    <button data-view="tasks"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg><span>工作分配</span></button>
+    <button data-view="reports"><svg class="ic" aria-hidden="true"><use href="#i-reports"/></svg><span>工作匯報</span></button>
+    <button data-view="files"><svg class="ic" aria-hidden="true"><use href="#i-files"/></svg><span>檔案存放</span></button>
+    <button data-view="decisions"><svg class="ic" aria-hidden="true"><use href="#i-decisions"/></svg><span>最終定案</span></button>
+    <p>班級</p>
+    <button data-view="groups"><svg class="ic" aria-hidden="true"><use href="#i-groups"/></svg><span>分組</span></button>
+    <button data-view="members"><svg class="ic" aria-hidden="true"><use href="#i-members"/></svg><span>成員</span></button>
   </nav>
   <main id="main"></main>
+  <nav class="tabbar" id="tabbar" aria-label="快速選單">
+    <button data-view="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>總覽</span></button>
+    <button data-view="tasks"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg><span>工作</span></button>
+    <button data-view="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>聊天</span></button>
+    <button data-view="groups"><svg class="ic" aria-hidden="true"><use href="#i-groups"/></svg><span>分組</span></button>
+    <button id="moreBtn" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>更多</span></button>
+  </nav>
 </div>
 
-<div id="toast" class="toast"></div>
-<script src="app.js"></script>
+<dialog id="moreDialog" class="dialog sheet" aria-label="更多功能">
+  <div class="more-list">
+    <button data-view="announce"><svg class="ic" aria-hidden="true"><use href="#i-announce"/></svg><span>公告</span></button>
+    <button data-view="ideas"><svg class="ic" aria-hidden="true"><use href="#i-ideas"/></svg><span>想法投稿</span></button>
+    <button data-view="reports"><svg class="ic" aria-hidden="true"><use href="#i-reports"/></svg><span>工作匯報</span></button>
+    <button data-view="files"><svg class="ic" aria-hidden="true"><use href="#i-files"/></svg><span>檔案存放</span></button>
+    <button data-view="decisions"><svg class="ic" aria-hidden="true"><use href="#i-decisions"/></svg><span>最終定案</span></button>
+    <button data-view="members"><svg class="ic" aria-hidden="true"><use href="#i-members"/></svg><span>成員</span></button>
+  </div>
+  <form method="dialog"><button class="ghost">關閉</button></form>
+</dialog>
+
+<dialog id="formDialog" class="dialog" aria-labelledby="dlgTitle"></dialog>
+
+<dialog id="askDialog" class="dialog ask" aria-labelledby="askText">
+  <form method="dialog">
+    <p id="askText"></p>
+    <div class="actions"><button class="ghost" value="no">取消</button><button class="primary" id="askOk" value="ok">確定</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js?v=6"></script>
 </body>
 </html>
