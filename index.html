@@ -28,21 +28,6 @@
     </button>
     <p id="googleMsg" class="msg"></p>
 
-    <details class="email-login">
-      <summary>改用 Email 登入（舊帳號）</summary>
-      <div class="tabs-mini">
-        <button type="button" data-auth="login" class="active">登入</button>
-        <button type="button" data-auth="signup">註冊</button>
-      </div>
-      <form id="authForm">
-        <label class="signup-only hidden">名字（同學看到的稱呼）<input name="name" maxlength="20"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>密碼（至少 6 碼）<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
-        <label class="signup-only hidden">班級邀請碼（向負責人索取）<input name="invite"></label>
-        <button type="submit" class="primary" id="authSubmit">登入</button>
-        <p id="authMsg" class="msg"></p>
-      </form>
-    </details>
   </div>
 </section>
 

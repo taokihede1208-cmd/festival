@@ -21,33 +21,7 @@
   const isAdmin = () => !!state.me?.is_admin;
   const fail = (error) => { if (error) { console.error(error); toast("發生錯誤：" + (error.message || error)); return true; } return false; };
 
-  // ---------------- 登入 / 註冊 ----------------
-  let authMode = "login";
-  $$(".tabs-mini button").forEach((b) => b.addEventListener("click", () => {
-    authMode = b.dataset.auth;
-    $$(".tabs-mini button").forEach((x) => x.classList.toggle("active", x === b));
-    $$(".signup-only").forEach((x) => x.classList.toggle("hidden", authMode !== "signup"));
-    $("#authSubmit").textContent = authMode === "signup" ? "註冊" : "登入";
-    $("#authMsg").textContent = "";
-  }));
-
-  $("#authForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const email = f.get("email").trim(), password = f.get("password");
-    $("#authMsg").textContent = "處理中…";
-    if (authMode === "signup") {
-      const name = f.get("name").trim();
-      if (!name) return ($("#authMsg").textContent = "請填寫名字");
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name, invite: f.get("invite").trim() } } });
-      if (error) return ($("#authMsg").textContent = /database error/i.test(error.message) ? "邀請碼錯誤，請向負責人確認" : "註冊失敗：" + error.message);
-      if (!data.session) return ($("#authMsg").textContent = "註冊成功！請到信箱點確認信後再登入。");
-    } else {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return ($("#authMsg").textContent = "登入失敗：Email 或密碼錯誤");
-    }
-    $("#authMsg").textContent = "";
-  });
+  // ---------------- 登入（只用 Google 帳號） ----------------
 
   $("#logoutBtn").addEventListener("click", () => sb.auth.signOut());
 
